@@ -15,7 +15,7 @@ SEVERITY_ORDER = {"critical": 4, "high": 3, "medium": 2, "low": 1, "info": 0}
 PENALTY = {"critical": 18, "high": 10, "medium": 5, "low": 2, "info": 0}
 
 SECRET_NAME = re.compile(r"(?i)(password|passwd|secret|token|api[_-]?key|private[_-]?key|access[_-]?key|auth)")
-BUILD_TOOLS = ("gcc", "g++", "make", "build-essential", "cmake", "rustc", "cargo", "openjdk-.*-jdk", "golang", "maven", "gradle")
+BUILD_TOOLS = ("gcc", "g++", "make", "build-essential", "cmake", "rustc", "cargo", "openjdk", "golang", "maven", "gradle")
 DEP_FILES = ("requirements.txt", "package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml",
              "pyproject.toml", "poetry.lock", "Pipfile", "go.mod", "go.sum", "Cargo.toml", "Cargo.lock",
              "Gemfile", "composer.json")
@@ -206,7 +206,7 @@ def analyze(path: Path) -> Report:
     # Build tools in final stage
     for i in final_ins:
         if i.keyword == "RUN":
-            hits = [t for t in BUILD_TOOLS if re.search(rf"\b{t}\b", i.args)]
+            hits = [t for t in BUILD_TOOLS if re.search(rf"(?<![\w+]){re.escape(t)}(?![\w+])", i.args)]
             if hits:
                 add("DS015", "high", "Build tools in final image", i.line,
                     f"Compiler/toolchain ({', '.join(hits)}) ships to production.",

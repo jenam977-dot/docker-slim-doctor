@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docker-slim-doctor"
-version = "0.1.0"
+version = "0.1.1"
 description = "Analyze a Dockerfile for image bloat, security risk and cache waste — score, waste estimate, fix per finding, HTML report. No Docker daemon needed."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -119,3 +119,15 @@ def test_html_report(tmp_path):
 def test_min_score_gate(tmp_path):
     write(tmp_path, BAD)
     assert main(["scan", str(tmp_path), "--fail-on", "critical", "--min-score", "99"]) == 1
+
+
+
+def test_gpp_build_tool_detected(tmp_path):
+    text = (
+        "FROM python:3.12-slim\n"
+        "RUN apt-get update && apt-get install -y g++ "
+        "&& rm -rf /var/lib/apt/lists/*\n"
+        "USER app\n"
+    )
+    r = analyze(write(tmp_path, text))
+    assert any(f.code == "DS015" and "g++" in f.detail for f in r.findings)
