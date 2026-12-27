@@ -55,6 +55,18 @@ Score: 0/100 (F)  Security: 54/100  Cache: 80/100  Estimated waste: ~1005 MB
 
 Every report carries three 0–100 scores — **overall, security, cache** — plus a grade (A–F) and total estimated waste, so you can gate CI on it:
 
+As a GitHub Action:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: jenam977-dot/docker-slim-doctor@v0.2.0
+  with:
+    min-score: "80"
+    fail-on: critical
+```
+
+Or directly:
+
 ```bash
 docker-slim-doctor scan . --min-score 80        # exit 1 below 80
 docker-slim-doctor scan . --fail-on critical    # exit 1 on critical only

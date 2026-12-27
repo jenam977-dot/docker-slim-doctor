@@ -1,0 +1,56 @@
+name: Docker Slim Doctor
+description: Audit a Dockerfile for image bloat, security risk and cache waste in CI.
+author: Manas Jena
+branding:
+  icon: package
+  color: blue
+inputs:
+  path:
+    description: Dockerfile path or directory containing one
+    required: false
+    default: "."
+  fail-on:
+    description: "Fail the job if any finding is at least this severe: low, medium, high or critical"
+    required: false
+    default: "high"
+  min-score:
+    description: Fail the job if the overall score (0-100) is below this (empty = off)
+    required: false
+    default: ""
+  format:
+    description: "Report format: table, json, markdown or html"
+    required: false
+    default: "table"
+  version:
+    description: docker-slim-doctor version to install from PyPI (empty = latest)
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install Docker Slim Doctor
+      shell: bash
+      env:
+        DSD_VERSION: ${{ inputs.version }}
+      run: |
+        if [ -n "$DSD_VERSION" ]; then
+          pip install "docker-slim-doctor==$DSD_VERSION"
+        else
+          pip install docker-slim-doctor
+        fi
+    - name: Scan Dockerfile
+      shell: bash
+      env:
+        DSD_PATH: ${{ inputs.path }}
+        DSD_FAIL_ON: ${{ inputs.fail-on }}
+        DSD_MIN_SCORE: ${{ inputs.min-score }}
+        DSD_FORMAT: ${{ inputs.format }}
+      run: |
+        args=(scan "$DSD_PATH" --fail-on "$DSD_FAIL_ON" --format "$DSD_FORMAT")
+        if [ -n "$DSD_MIN_SCORE" ]; then
+          args+=(--min-score "$DSD_MIN_SCORE")
+        fi
+        docker-slim-doctor "${args[@]}"
