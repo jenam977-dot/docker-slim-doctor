@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/jenam977-dot/docker-slim-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/jenam977-dot/docker-slim-doctor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/docker-slim-doctor.svg)](https://pypi.org/project/docker-slim-doctor/)
 
 **Why is your image 1.2 GB? Why does CI rebuild everything on a one-line change? Is a secret baked into your layers?**
 
